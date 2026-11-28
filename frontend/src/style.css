@@ -88,3 +88,57 @@ button {
 #error {
     color: #dc2626;
 }
+
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+    .section-header h2 {
+        margin: 0;
+    }
+
+#addFoup {
+    margin: 0;
+    width: auto;
+    white-space: nowrap;
+    background: #0f766e;
+}
+
+.foup-row {
+    display: grid;
+    grid-template-columns: 90px 1fr 90px;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+    .foup-row label {
+        margin: 0;
+    }
+
+.remove-btn {
+    margin: 0;
+    padding: 12px 8px;
+    background: #dc2626;
+}
+
+    .remove-btn:hover {
+        background: #b91c1c;
+    }
+
+.results {
+    margin-top: 28px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 16px;
+}
+
+@media (max-width: 480px) {
+    .foup-row {
+        grid-template-columns: 1fr;
+    }
+}

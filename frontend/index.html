@@ -18,24 +18,37 @@
                    type="number"
                    value="25"
                    min="1"
+                   max="25"
                    required />
 
-            <label for="times">FOUP Intervals (seconds)</label>
-            <textarea id="times" rows="6">490
-492
-474
-478
-464</textarea>
+            <div class="section-header">
+                <h2>FOUP Intervals</h2>
+                <button type="button" id="addFoup">
+                    + Add FOUP
+                </button>
+            </div>
 
-            <button type="submit">Calculate WPH</button>
+            <div id="foupContainer"></div>
+
+            <button type="submit" id="calculateBtn">
+                Calculate WPH
+            </button>
         </form>
 
-        <h2>Calculation Result</h2>
-        <p id="result">WPH: --</p>
-        <p id="error" role="alert"></p>
+        <section class="results">
+            <h2>Calculation Results</h2>
+            <p>Total FOUPs: <strong id="totalFoups">--</strong></p>
+            <p>Total Wafers: <strong id="totalWafers">--</strong></p>
+            <p>Total Time: <strong id="totalTime">--</strong></p>
+            <p>
+                Average FOUP Time:
+                <strong id="averageTime">--</strong>
+            </p>
+            <p id="result">WPH: --</p>
+            <p id="error" role="alert"></p>
+        </section>
     </main>
 
     <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
-
