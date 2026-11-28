@@ -1,20 +1,22 @@
 
 import './style.css';
+import type { WphInput } from './types/wph';
+import { calculateWph } from './services/wphCalculator';
 
-// 定義 WPH 計算的輸入資料
-interface WphInput {
-    wafersPerFoup: number;
-    intervals: number[];
-}
+// // 定義 WPH 計算的輸入資料
+// interface WphInput {
+//     wafersPerFoup: number;
+//     intervals: number[];
+// }
 
-// 計算結果的資料結構
-interface WphResult {
-    totalFoups: number;
-    totalWafers: number;
-    totalSeconds: number;
-    averageSeconds: number;
-    wph: number;
-}
+// // 計算結果的資料結構
+// interface WphResult {
+//     totalFoups: number;
+//     totalWafers: number;
+//     totalSeconds: number;
+//     averageSeconds: number;
+//     wph: number;
+// }
 
 // 初始模擬資料
 let foupTimes: number[] = [490, 492, 474, 478, 464];
@@ -25,32 +27,32 @@ const container = document.querySelector<HTMLDivElement>('#foupContainer')!;
 const addButton = document.querySelector<HTMLButtonElement>('#addFoup')!;
 
 // 計算 WPH
-function calculateWph(input: WphInput): WphResult {
+// function calculateWph(input: WphInput): WphResult {
 
-    if (!Number.isInteger(input.wafersPerFoup) ||
-        input.wafersPerFoup < 1 ||
-        input.wafersPerFoup > 25 ||
-        input.intervals.length === 0 ||
-        input.intervals.some(t => !Number.isFinite(t) || t <= 0)) {
-        throw new Error('Invalid input');
-    }
+//     if (!Number.isInteger(input.wafersPerFoup) ||
+//         input.wafersPerFoup < 1 ||
+//         input.wafersPerFoup > 25 ||
+//         input.intervals.length === 0 ||
+//         input.intervals.some(t => !Number.isFinite(t) || t <= 0)) {
+//         throw new Error('Invalid input');
+//     }
 
-    const totalSeconds = input.intervals.reduce(
-        (sum, seconds) => sum + seconds,
-        0
-    );
+//     const totalSeconds = input.intervals.reduce(
+//         (sum, seconds) => sum + seconds,
+//         0
+//     );
 
-    const totalFoups = input.intervals.length;
-    const totalWafers = totalFoups * input.wafersPerFoup;
+//     const totalFoups = input.intervals.length;
+//     const totalWafers = totalFoups * input.wafersPerFoup;
 
-    return {
-        totalFoups,
-        totalWafers,
-        totalSeconds,
-        averageSeconds: totalSeconds / totalFoups,
-        wph: totalWafers * 3600 / totalSeconds
-    };
-}
+//     return {
+//         totalFoups,
+//         totalWafers,
+//         totalSeconds,
+//         averageSeconds: totalSeconds / totalFoups,
+//         wph: totalWafers * 3600 / totalSeconds
+//     };
+// }
 
 // 產生 FOUP 輸入欄位
 function renderFoups(): void {
