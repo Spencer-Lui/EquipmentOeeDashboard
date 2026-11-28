@@ -1,0 +1,41 @@
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+    <title>Equipment WPH Calculator</title>
+</head>
+<body>
+    <main>
+        <h1>Equipment WPH Calculator</h1>
+        <p>Manufacturing Analytics Demo</p>
+
+        <form id="wphForm">
+            <label for="wafers">Wafers per FOUP</label>
+            <input id="wafers"
+                   type="number"
+                   value="25"
+                   min="1"
+                   required />
+
+            <label for="times">FOUP Intervals (seconds)</label>
+            <textarea id="times" rows="6">490
+492
+474
+478
+464</textarea>
+
+            <button type="submit">Calculate WPH</button>
+        </form>
+
+        <h2>Calculation Result</h2>
+        <p id="result">WPH: --</p>
+        <p id="error" role="alert"></p>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
+
