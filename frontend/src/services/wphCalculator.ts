@@ -1,5 +1,5 @@
 
-import type { WphInput, WphResult } from '../types/wph';
+import type { WphInput, WphResult } from '../types/wph.js';
 
 // 計算 WPH
 export function calculateWph(input: WphInput): WphResult {

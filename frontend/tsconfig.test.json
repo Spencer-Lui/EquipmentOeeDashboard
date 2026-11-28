@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": "../.wph-test-build"
+  },
+  "include": [
+    "tests/**/*.ts",
+    "src/services/wphCalculator.ts",
+    "src/types/wph.ts"
+  ]
+}
